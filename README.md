@@ -1,94 +1,229 @@
 # Daily Task Manager
 
-A beginner-friendly starter project with a React client and an Express server.
-The apps are separate and run in separate terminals.
+A simple and beginner-friendly **MERN Stack Task Management Application** that helps users manage their daily activities. Users can create, view, edit, complete, and delete tasks. Tasks are stored in MongoDB, so they remain available even after refreshing the application.
 
-## Project structure
+## Features
 
-- `client/` contains the React app powered by Vite.
-- `server/` contains the Express app, API routes, controller, model, and tests.
-- `.env.example` shows the environment variables needed by the server.
+- Add new tasks.
+- View all saved tasks.
+- Edit existing task titles.
+- Mark tasks as completed or incomplete.
+- Delete tasks.
+- Display loading, empty, and error states.
+- Store tasks permanently using MongoDB.
+- Validate task input and handle API errors.
 
-## Start the React client
+## Tech Stack
 
-In one terminal, from the project root:
+| Technology | Purpose |
+|---|---|
+| MongoDB | Database |
+| Express.js | Backend framework |
+| React.js | Frontend library |
+| Node.js | JavaScript runtime |
+| Mongoose | MongoDB object modelling |
+| Vite | Frontend development tool |
+| CSS | Styling |
+
+## Project Structure
+
+```text
+daily-task-manager/
+│
+├── client/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   └── main.jsx
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+│
+├── server/
+│   ├── config/
+│   │   └── db.js
+│   ├── controllers/
+│   │   └── taskController.js
+│   ├── models/
+│   │   └── Task.js
+│   ├── routes/
+│   │   └── taskRoutes.js
+│   ├── test/
+│   ├── app.js
+│   ├── server.js
+│   └── package.json
+│
+├── .env.example
+├── .gitignore
+└── README.md
+```
+
+## Application Architecture
+
+1. The user interacts with the React frontend.
+2. React sends HTTP requests to the Express API.
+3. Express routes forward requests to the task controller.
+4. The controller performs operations using the Mongoose model.
+5. MongoDB stores and retrieves task information.
+6. The backend sends the response to React, which updates the interface.
+
+## Installation and Setup
+
+### Prerequisites
+
+- Node.js and npm
+- MongoDB Atlas account or a local MongoDB installation
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/karthikeyan7325/daily-task-manager.git
+cd daily-task-manager
+```
+
+### 2. Configure the backend
+
+```bash
+cd server
+npm install
+```
+
+Create a `.env` file inside the `server` folder.
+
+Add the following configuration:
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+```
+
+Replace the example value with your own MongoDB connection string. Never upload real database credentials to GitHub.
+
+### 3. Start the backend
+
+From the `server` folder:
+
+```bash
+npm run dev
+```
+
+The server should connect to MongoDB and listen on port `5000`.
+
+### 4. Start the frontend
+
+Open another terminal from the project root:
 
 ```bash
 npm --prefix client install
 npm --prefix client run dev
 ```
 
-Open the local address printed by Vite in your browser. The development server
-forwards `/api` requests to the Express server at `http://localhost:5000`.
+Open the local URL displayed by Vite, usually:
 
-## Start the Express server
+`http://localhost:5173/`
 
-First install the server dependencies and copy the example environment file:
+Keep both frontend and backend servers running.
 
-```powershell
-cd server
-npm install
-Copy-Item ..\.env.example .env
-```
+## API Endpoints
 
-Make sure MongoDB is running locally. The example URI connects to a local
-MongoDB database named `daily-task-manager`. If you use MongoDB Atlas or a
-different local setup, put your connection string in `server/.env`. Keep real
-credentials there; never commit them.
+Base URL: `http://localhost:5000/api/tasks`
 
-Start the backend:
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/tasks` | Get all tasks |
+| POST | `/api/tasks` | Create a new task |
+| PUT | `/api/tasks/:id` | Update task title |
+| PATCH | `/api/tasks/:id` | Update completion status |
+| DELETE | `/api/tasks/:id` | Delete a task |
 
-```bash
-npm run dev
-```
-
-Run the client and server in separate terminals. The frontend needs the server
-to be running and connected to MongoDB.
-
-When the connection works, the server prints `Connected to MongoDB.` and then
-prints the port it is listening on (port `5000` by default). If the URI is
-missing or MongoDB cannot be reached, it prints a clear error without
-including the connection string and does not start the API.
-
-## Task API
-
-- `GET http://localhost:5000/api/tasks` returns all saved tasks.
-- `POST http://localhost:5000/api/tasks` creates a task. Send JSON like:
+### Example POST Request
 
 ```json
 {
-  "title": "Learn MongoDB",
+  "title": "Learn MERN Stack",
   "completed": false
 }
 ```
 
-The title is required. `completed` is optional and defaults to `false`; when
-provided, it must be a boolean. A successful POST returns status `201`.
+### Example PATCH Request
 
-- `PUT http://localhost:5000/api/tasks/:id` updates a task's title. Send
-  `{"title":"Updated title"}`; an empty title is rejected.
-- `PATCH http://localhost:5000/api/tasks/:id` updates completion status. Send
-  `{"completed":true}` or `{"completed":false}`.
-- `DELETE http://localhost:5000/api/tasks/:id` deletes the task.
-
-For update and delete requests, an invalid MongoDB ID returns `400`, and a
-valid ID that does not match a task returns `404`.
-
-You can try the endpoints from another terminal while the server is running:
-
-```bash
-curl http://localhost:5000/api/tasks
-curl -X POST http://localhost:5000/api/tasks -H "Content-Type: application/json" -d "{\"title\":\"Learn MongoDB\",\"completed\":false}"
-curl -X PUT http://localhost:5000/api/tasks/507f1f77bcf86cd799439011 -H "Content-Type: application/json" -d "{\"title\":\"Updated title\"}"
-curl -X PATCH http://localhost:5000/api/tasks/507f1f77bcf86cd799439011 -H "Content-Type: application/json" -d "{\"completed\":true}"
-curl -X DELETE http://localhost:5000/api/tasks/507f1f77bcf86cd799439011
+```json
+{
+  "completed": true
+}
 ```
 
-Run the backend tests from the project root:
+The API includes input validation and error handling for invalid task data and MongoDB IDs, missing tasks, and server errors.
+
+## Testing
+
+Run the backend automated tests from the project root:
 
 ```bash
 npm --prefix server test
 ```
 
-The tests use a mocked model for API behavior, so they do not need a running
-MongoDB instance.
+The API tests use a mocked model, so MongoDB does not need to be running for those tests.
+
+The following checks were also performed during development:
+
+- Tested task creation and retrieval using API requests.
+- Tested task title updates and completion status updates.
+- Tested task deletion.
+- Verified MongoDB Atlas persistence.
+- Tested adding, editing, completing, and deleting tasks through the React interface.
+- Refreshed the browser to verify that saved tasks remained available.
+- Verified the frontend production build.
+
+## AI-Assisted Development Experience
+
+I used **Code0** during development to understand and build the application step by step.
+
+The following are some of the development activities where Code0 assisted:
+
+### 1. Project Structure Setup
+- **Code0 helped with:** Creating the initial React and Express folder structure and starter files.
+- **My verification:** Checked the generated folders and project files.
+- **Outcome:** Established a clean client-server project structure.
+
+### 2. Backend API Development
+- **Code0 helped with:** Creating Express routes, controllers, and CRUD operations.
+- **My verification:** Tested GET, POST, PUT, PATCH, and DELETE requests.
+- **Outcome:** Implemented the task management API.
+
+### 3. MongoDB Integration
+- **Code0 helped with:** Setting up Mongoose models and MongoDB connection logic.
+- **My verification:** Connected the application to MongoDB Atlas and checked that created tasks were saved and retrieved.
+- **Outcome:** Added database persistence.
+
+### 4. API Validation and Testing
+- **Code0 helped with:** Adding request validation, error handling, and backend automated tests.
+- **My verification:** Ran the backend test command and checked API responses.
+- **Outcome:** Backend tests passed, with 8 tests successful.
+
+### 5. React Frontend Development
+- **Code0 helped with:** Building the React interface and connecting it to backend APIs.
+- **My verification:** Manually tested adding, editing, completing, deleting, and refreshing tasks.
+- **Outcome:** Completed the frontend and verified the main task workflows.
+
+### My Learning Experience
+
+This project helped me understand how the frontend, backend, and database work together in a MERN application.
+
+I used AI assistance during development, but also ran commands, tested API endpoints, checked database operations, and verified the application workflows myself.
+
+## Future Improvements
+
+- Add user authentication and individual task management.
+- Add task due dates and priority levels.
+- Add task search and filtering.
+- Improve the user interface for mobile devices.
+
+## Author
+
+**Karthikeyan P S**
+
+GitHub: https://github.com/karthikeyan7325
+
+Project Repository: https://github.com/karthikeyan7325/daily-task-manager
