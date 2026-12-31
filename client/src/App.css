@@ -1,0 +1,288 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #242d28;
+  background: #f3f5f0;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 14% 12%, rgba(201, 219, 197, 0.45), transparent 34%),
+    #f3f5f0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.page {
+  width: min(100% - 32px, 680px);
+  margin: 0 auto;
+  padding: 82px 0 42px;
+}
+
+.task-card {
+  padding: 46px 48px 24px;
+  border: 1px solid #e8ece6;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(40, 57, 43, 0.08);
+}
+
+.page-header {
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  margin-bottom: 12px;
+  color: #68836d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+h1 {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(32px, 7vw, 43px);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: #79817b;
+  font-size: 15px;
+}
+
+.task-summary {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: #7d877f;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.add-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.add-form input,
+.edit-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #e2e8e1;
+  border-radius: 9px;
+  outline: none;
+  background: #fbfcfa;
+  color: #26332a;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.add-form input:focus,
+.edit-form input:focus {
+  border-color: #78977b;
+  box-shadow: 0 0 0 3px rgba(120, 151, 123, 0.14);
+}
+
+.add-form input::placeholder {
+  color: #a4aca5;
+}
+
+.add-form button {
+  flex: 0 0 auto;
+  padding: 0 19px;
+  border: 0;
+  border-radius: 9px;
+  background: #466c4e;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 140ms ease;
+}
+
+.add-form button:hover:not(:disabled) {
+  background: #38593f;
+}
+
+.error-message {
+  margin: 0 0 14px;
+  padding: 11px 13px;
+  border: 1px solid #f1d2cc;
+  border-radius: 8px;
+  background: #fff7f5;
+  color: #a74030;
+  font-size: 13px;
+}
+
+.task-list {
+  min-height: 86px;
+  border-top: 1px solid #edf0ec;
+}
+
+.list-message {
+  margin: 0;
+  padding: 32px 12px;
+  color: #8a938c;
+  font-size: 14px;
+  text-align: center;
+}
+
+.task-row {
+  display: flex;
+  min-height: 65px;
+  align-items: center;
+  gap: 13px;
+  border-bottom: 1px solid #edf0ec;
+}
+
+.task-checkbox {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  accent-color: #547e5c;
+  cursor: pointer;
+}
+
+.task-title {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.task-title.completed {
+  color: #a3aaa4;
+  text-decoration: line-through;
+}
+
+.task-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 12px;
+}
+
+.text-button {
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: #54775a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.text-button:hover:not(:disabled) {
+  color: #2f5236;
+  text-decoration: underline;
+}
+
+.delete-button {
+  color: #a1695d;
+}
+
+.delete-button:hover:not(:disabled) {
+  color: #8d4034;
+}
+
+.muted-button {
+  color: #858d87;
+}
+
+.edit-form {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+}
+
+.edit-form input {
+  padding: 9px 11px;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 18px;
+  color: #9aa29b;
+  font-size: 11px;
+}
+
+.page-note {
+  margin: 19px 0 0;
+  color: #929b93;
+  font-size: 12px;
+  text-align: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding-top: 36px;
+  }
+
+  .task-card {
+    padding: 34px 22px 20px;
+  }
+
+  .add-form {
+    gap: 7px;
+  }
+
+  .add-form button {
+    padding: 0 13px;
+  }
+
+  .task-row {
+    gap: 9px;
+  }
+
+  .task-actions {
+    gap: 9px;
+  }
+
+  .edit-form {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 0;
+  }
+
+  .edit-form input {
+    flex-basis: 100%;
+  }
+}
